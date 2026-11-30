@@ -26,7 +26,7 @@ for(i in c(1:nrow(yourdata))){
   ##Parameters
   #######################
   source("parameters.R",local=TRUE) #External file for parameter settings
-  
+
   ######################
   ##Carbon flux model
   ######################
@@ -45,8 +45,9 @@ for(i in c(1:nrow(yourdata))){
       dHp<-kr4*Cp-kf4*Hp
       
       dCaCO3<-0.85*calc*Hc
+      dPOC<-r1
       
-      return(list(c(dCc,dCch,dHc,dHch,dCt,dHt,dCp,dHp,dCaCO3)))
+      return(list(c(dCc,dCch,dHc,dHch,dCt,dHt,dCp,dHp,dCaCO3,dPOC)))
     }) 
   }  
   
@@ -55,7 +56,7 @@ for(i in c(1:nrow(yourdata))){
          aE=pC,aC=pC,pT=pC,pP=pP,r_ch=r_ch,
          r_cyt=r_cyt,Kn=Kn,uC1=uptake.rate,uC2=uptake.rate,
          uE=uptake.rate,Ce=Ce,He=He,Temp=Temp)
-  s<-c(Cc=Ce,Cch=Ce,Hc=He,Hch=He,Ct=0,Ht=0,Cp=0,Hp=0,CaCO3=0)
+  s<-c(Cc=Ce,Cch=Ce,Hc=He,Hch=He,Ct=0,Ht=0,Cp=0,Hp=0,CaCO3=0,POC=0)
   
   r<-run(odes=carbon_model,state = s,parms = p,1e8,tstep=1e7,timeplot = F)
   
@@ -70,7 +71,8 @@ for(i in c(1:nrow(yourdata))){
   Ht<-as.numeric(r["Ht"])
   Cp<-as.numeric(r["Cp"])
   Hp<-as.numeric(r["Hp"])
-  
+  CaCO3<-as.numeric(r["CaCO3"])
+
   #########################
   ##Determining relative HCO3- uptake and CO2 leakage
   #########################
@@ -121,14 +123,33 @@ for(i in c(1:nrow(yourdata))){
   dHt<-as.numeric(r2["dHt"])
   dCt<-as.numeric(r2["dCt"])
   dCaCO3<-as.numeric(r2["dCaCO3"])
-  EpcalcCO2<-dCe-dCaCO3
-  
+  EpcalcCO2<-dCaCO3 - dCe
+
   ##########################
   ##Ep with sugar offset
   #########################
-  eps_eff<-rubp.frac+2
-
-  dB<-dCp-eps_eff
+  
+  #####################################
+  ##Secondary assimilation
+  #####################################
+  
+  if(yourdata$species[i]=="E. huxleyi"){
+    Lip=(1.5 * daylight + 25)/100
+    Prot=0.25
+    Sacc=1-Lip-Prot
+    
+    dSacc=dCp-rubp.frac
+    dLip=dSacc-6
+    dProt=dSacc-1
+    
+    dB=Lip*dLip+Prot*dProt+Sacc*dSacc
+    
+  }else{
+    eps_eff<-rubp.frac+2
+    dB<-dCp-eps_eff
+  }
+  
+  
   dBtot<-dB
   eps=(dCe-dBtot)
   
@@ -144,7 +165,7 @@ for(i in c(1:nrow(yourdata))){
     He=He, dBtot=dBtot, Ce=Ce, pCO2=pCO2, Uptake=Uptake, Temp=Temp, 
     daylight=daylight, eps=eps, PFD=PFD, r1=r1, Leakage=leakage, 
     Vcell=Vcell, Cc=Cc, Cch=Cch, Ct=Ct, Cp=Cp, species=species, 
-    dCaCO3=dCaCO3, EpcalcCO2=EpcalcCO2, ref=ref
+    dCaCO3=dCaCO3, EpcalcCO2=EpcalcCO2,ref=ref
   )}else{
     results_list[[i]] <- data.frame(
       dCc=dCc, dCch=dCch, dHc=dHc, dHch=dHch, dCt=dCt, dCp=dCp, dHt=dHt, dHp=dHp, 
