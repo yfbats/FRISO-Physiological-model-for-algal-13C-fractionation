@@ -20,6 +20,9 @@ if(yourdata$species[i]=="E. huxleyi"){pC=0.01}else{pC=0.027}
 #######################
 Vcell=yourdata$Vcell[i]
 
+r_cell=((3*Vcell)/(4*pi))^(1/3)
+
+
 #Cytosol radius
 r_cyt=((3*Vcell*0.847)/(4*pi))^(1/3)
 
@@ -77,6 +80,7 @@ Temp=yourdata$Temp[i]
 sal=yourdata$sal[i]
 pH=yourdata$pH[i]
 
+
 ######################
 ##Compartment specific pH and reaction rates
 ######################
@@ -99,9 +103,9 @@ kr4=Ka/10^(-pHp)*1e6
 #######################
 ##Carbonate chemistry
 #######################
-Ce = yourdata$co2[i]/1e6*1.025/1000  # External CO2 concentration
-He<-as.numeric(carb(flag=1,var2=Ce*1000/1.025,var1=pH,T=Temp,S=sal)[,14])*1.025/1000 #External HCO3- concentration
-pCO2<-carb(flag=2,var1=Ce*1e3/1.025,var2=He*1e3/1.025,S=sal,T=Temp)[,8]
+Ce   <- yourdata$co2[i]/1e6*1.025/1000  # External CO2 concentration
+He   <-as.numeric(carb(flag=1,var2=Ce*1000/1.025,var1=pH,T=Temp,S=sal)[,14])*1.025/1000 #External HCO3- concentration
+pCO2 <-carb(flag=2,var1=Ce*1e3/1.025,var2=He*1e3/1.025,S=sal,T=Temp)[,8]
 
 ###Equilibrium fractionation between HCO3- and CO2 (aq)
 eq.frac=9.866*(10^3/(Temp+273.15))-24.12 #(Mook et al 1974)
@@ -119,9 +123,9 @@ dCe=dHe-eq.frac
 if(yourdata$species[i]=="E. huxleyi"){
   if(daylight==24){pPfactor=40}
   else{pPfactor=1}
-  calc=0.07*daylight+0.007*PFD-1.3
-  uptake.rate=1.1e-11
-  Kn=2e-7
+  calc=0.01*PFD
+  uptake.rate=2.0e-11
+  Kn=5e-7
 
 }else{
   
