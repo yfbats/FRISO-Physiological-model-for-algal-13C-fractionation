@@ -16,20 +16,20 @@ lapply(packages, require, character.only = TRUE)
 ##Create artificial data 
 ##In this example CO2 and PFD are varying, and the other parameters are constant
 ################################################################################
-co2_vec=rep(seq(1,40,by=1),3)
-PFD_vec=rep(c(50,100,150),each=40)
+co2_vec=seq(1,40,by=1)
 
-yourdata = data.frame(co2_vec,                                        #μmol/kg
-                    PFD_vec,                                          #μE/m2/s
-                    
-                    pH=rep(8,length(co2_vec*PFD_vec)),
-                    Vcell=rep(1e-10,length(co2_vec*PFD_vec)),         #cm3
-                    Temp=rep(18,length(co2_vec*PFD_vec)),             #Celsius
-                    sal=rep(35,length(co2_vec*PFD_vec)),              #PSU
-                    r1=rep(1e-8,length(co2_vec*PFD_vec)),             #mol/cm3/s
-                    daylight=rep(16,length(co2_vec*PFD_vec)),
-                    species=rep("E. huxleyi",length(co2_vec*PFD_vec)) #Species settings
-                  )
+Vcell=c(1e-10)
+
+PFD_vec=c(50,100,150)
+
+Temp=18                   #Deg. Celsius
+sal=35                    #PSU
+pH=8                      #pH
+r1=1e-8                   #mol/cm3/s
+daylight=24               #h
+species="E. huxleyi"      #Species-specific parameter settings
+
+yourdata=expand.grid(co2=co2_vec,Vcell=Vcell,PFD=PFD_vec,Temp=Temp,sal=sal,pH=pH,r1=r1,daylight=daylight,species=species)
 
 ########################################
 ##run model and save results in df_model
@@ -42,7 +42,7 @@ df_model=solver_model(yourdata)
 ##Plot model output
 ###################################
 
-ggplot()+
+output=ggplot()+
   theme_bw()+
   ylim(0,26.7)+
   xlim(0,90)+
@@ -59,3 +59,4 @@ ggplot()+
     legend.position = c(0.85, 0.45),  # inside plot (x,y)
     legend.background = element_rect(fill = alpha("white", 0.7), colour = NA)
   )
+print(output)
