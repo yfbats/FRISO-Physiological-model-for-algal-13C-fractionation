@@ -45,8 +45,8 @@ fluxdata <- read_excel("data/haptfluxdata.xlsx")
 
 
 ###Dinoflagellates
-culture.data<-as.data.frame(read_excel("data/Dino.xlsx"))
-fluxdata <- read_excel("data/dinofluxdata.xlsx")
+#culture.data<-as.data.frame(read_excel("data/Dino.xlsx"))
+#fluxdata <- read_excel("data/dinofluxdata.xlsx")
 
 ########################################
 ##run model and save results in df_model
@@ -82,7 +82,7 @@ ggplot(df_comb)+
         text = element_text(size = 15),
         legend.text = element_text(size = 10),
         legend.title = element_text(size = 12),
-        legend.position = c(0.85, 0.25),  # inside plot (x,y)
+        legend.position = c(0.85, 0.25),  
         legend.background = element_rect(fill = alpha("white", 0.7), colour = NA)
   )
 
@@ -122,66 +122,66 @@ culture.data <- culture.data %>%
   )
 
 if(unique(culture.data$species=="E. huxleyi")){
-ggplot()+
-  theme_bw()+
-  ylim(0,26.7)+
-  xlim(0,90)+
-  geom_point(data=culture.data,aes(x=(co2*1.025),y=eps,color=(PFD_group),shape='Culture'),size=3)+
-  geom_point(data=df_model[df_model$daylight==16,],aes(x=Ce*1e9,y=eps,color=(PFD_group),shape='Model'),size=4)+
-  geom_point(data=df_model[df_model$daylight==24,],aes(x=Ce*1e9,y=eps,color=(PFD_group),shape='Model'),size=4)+
-  geom_smooth(data=df_model[df_model$daylight==24,],method='lm',aes(x=Ce*1e9,y=eps,color=PFD_group),formula=y~poly(x,2),se=F,show.legend = F)+
-  geom_smooth(data=df_model[df_model$daylight==16,],method='lm',aes(x=Ce*1e9,y=eps,color=PFD_group),formula=y~poly(x,2),se=F,show.legend = F)+
-  xlab(expression(CO[2~"("*aq*")"]*" (μmol/L)"))+
-  ylab(expression(epsilon[p]~"(‰)"))+
-  
-  geom_text(aes(x=7.2,y=17),label=expression("{"),size=18)+
-  geom_text(aes(x=0.4,y=17),label=expression("24 h"),size=7)+
-  geom_text(aes(x=45,y=11),label=expression("}"),size=22)+
-  geom_text(aes(x=53,y=11),label=expression("16 h"),size=7)+
-  
-  scale_shape_manual(name="Data from:",values = c("Model" = 18, "Culture" = 1))+
-  scale_color_viridis_d(name=expression("PFD"~(μE~"m"^{-2}~"s"^{-1})))+
-  theme(
-    panel.grid = element_blank(),
-    text = element_text(size = 15),
-    legend.text = element_text(size = 10),
-    legend.title = element_text(size = 12),
-    legend.position = c(0.85, 0.45),  # inside plot (x,y)
-    legend.background = element_rect(fill = alpha("white", 0.7), colour = NA)
-  )
+  ggplot()+
+    theme_bw()+
+    ylim(0,26.7)+
+    xlim(0,90)+
+    geom_point(data=culture.data,aes(x=(co2*1.025),y=eps,color=(PFD_group),shape='Culture'),size=3)+
+    geom_point(data=df_model[df_model$daylight==16,],aes(x=Ce*1e9,y=eps,color=(PFD_group),shape='Model'),size=4)+
+    geom_point(data=df_model[df_model$daylight==24,],aes(x=Ce*1e9,y=eps,color=(PFD_group),shape='Model'),size=4)+
+    geom_smooth(data=df_model[df_model$daylight==24,],method='lm',aes(x=Ce*1e9,y=eps,color=PFD_group),formula=y~poly(x,2),se=F,show.legend = F)+
+    geom_smooth(data=df_model[df_model$daylight==16,],method='lm',aes(x=Ce*1e9,y=eps,color=PFD_group),formula=y~poly(x,2),se=F,show.legend = F)+
+    xlab(expression(CO[2~"("*aq*")"]*" (μmol/L)"))+
+    ylab(expression(epsilon[p]~"(‰)"))+
+    
+    geom_text(aes(x=7.2,y=17),label=expression("{"),size=18)+
+    geom_text(aes(x=0.4,y=17),label=expression("24 h"),size=7)+
+    geom_text(aes(x=45,y=11),label=expression("}"),size=22)+
+    geom_text(aes(x=53,y=11),label=expression("< 24 h"),size=7)+
+    
+    scale_shape_manual(name="Data from:",values = c("Model" = 18, "Culture" = 1))+
+    scale_color_viridis_d(name=expression("PFD"~(μE~"m"^{-2}~"s"^{-1})))+
+    theme(
+      panel.grid = element_blank(),
+      text = element_text(size = 15),
+      legend.text = element_text(size = 10),
+      legend.title = element_text(size = 12),
+      legend.position = c(0.85, 0.45),  # inside plot (x,y)
+      legend.background = element_rect(fill = alpha("white", 0.7), colour = NA)
+    )
 }else{
-ggplot()+
-  theme_bw()+
-  geom_point(data=df_model[df_model$daylight==16&df_model$species=="Alexandrium",],aes(x=Ce*1e9,y=eps,color=(species),shape='Model'),size=4)+
-  geom_point(data=df_model[df_model$daylight==24&df_model$species=="Alexandrium",],aes(x=Ce*1e9,y=eps,color=(species),shape='Model'),size=4)+
-  geom_smooth(data=df_model[df_model$daylight==16&df_model$species=="Alexandrium",],aes(x=Ce*1e9,y=eps,color=(species)),method='lm',formula=y~poly(x,2),se=F,show.legend = F)+
-  geom_smooth(data=df_model[df_model$daylight==24&df_model$species=="Alexandrium",],aes(x=Ce*1e9,y=eps,color=(species)),method='lm',formula=y~poly(x,2),se=F,show.legend = F)+
-  geom_point(data=df_model[df_model$PFD==250,],aes(x=Ce*1e9,y=eps,color=(species),shape='Model'),size=4)+
-  geom_point(data=df_model[df_model$PFD==55,],aes(x=Ce*1e9,y=eps,color=(species),shape='Model'),size=4)+
-  geom_smooth(data=df_model[df_model$PFD==250,],aes(x=Ce*1e9,y=eps,color=(species)),method='lm',formula=y~poly(x,2),se=F,show.legend = F)+
-  geom_smooth(data=df_model[df_model$PFD==55,],aes(x=Ce*1e9,y=eps,color=(species)),method='lm',formula=y~poly(x,2),se=F,show.legend = F)+
-  xlab(expression(CO[2~"("*aq*")"]*" (μmol/L)"))+
-  ylab(expression(epsilon[p]~"(‰)"))+
-  
-  geom_text(aes(x=70,y=23),label=expression("}"),size=18)+
-  geom_text(aes(x=78,y=23),label=expression("24 h"),size=7)+
-  geom_text(aes(x=58,y=14),label=expression("}"),size=22)+
-  geom_text(aes(x=66,y=14),label=expression("16 h"),size=7)+
-  
-  
-  geom_point(data=culture.data,aes(x=(co2*1.025),y=eps,color=(species),shape='Culture'),size=4)+
-  scale_shape_manual(name="Data from:",values = c("Model" = 18, "Culture" = 1))+
-  scale_color_manual(name="Species",values = c("red","blue","purple","orange"),labels=c(expression(italic("A. tamarense")),expression(italic("G. spinifera")),expression(italic("P. reticulatum")),expression(italic("S. trochoidea"))))+
-  ylim(0,26.7)+
-  xlim(0,100)+
-  theme(
-    panel.grid = element_blank(),
-    text = element_text(size = 15),
-    legend.text = element_text(size = 10),
-    legend.title = element_text(size = 12),
-    legend.position = c(0.89, 0.37),  # inside plot (x,y)
-    legend.background = element_rect(fill = alpha("white", 0.7), colour = NA)
-  )
+  ggplot()+
+    theme_bw()+
+    geom_point(data=df_model[df_model$daylight==16&df_model$species=="Alexandrium",],aes(x=Ce*1e9,y=eps,color=(species),shape='Model'),size=4)+
+    geom_point(data=df_model[df_model$daylight==24&df_model$species=="Alexandrium",],aes(x=Ce*1e9,y=eps,color=(species),shape='Model'),size=4)+
+    geom_smooth(data=df_model[df_model$daylight==16&df_model$species=="Alexandrium",],aes(x=Ce*1e9,y=eps,color=(species)),method='lm',formula=y~poly(x,2),se=F,show.legend = F)+
+    geom_smooth(data=df_model[df_model$daylight==24&df_model$species=="Alexandrium",],aes(x=Ce*1e9,y=eps,color=(species)),method='lm',formula=y~poly(x,2),se=F,show.legend = F)+
+    geom_point(data=df_model[df_model$PFD==250,],aes(x=Ce*1e9,y=eps,color=(species),shape='Model'),size=4)+
+    geom_point(data=df_model[df_model$PFD==55,],aes(x=Ce*1e9,y=eps,color=(species),shape='Model'),size=4)+
+    geom_smooth(data=df_model[df_model$PFD==250,],aes(x=Ce*1e9,y=eps,color=(species)),method='lm',formula=y~poly(x,2),se=F,show.legend = F)+
+    geom_smooth(data=df_model[df_model$PFD==55,],aes(x=Ce*1e9,y=eps,color=(species)),method='lm',formula=y~poly(x,2),se=F,show.legend = F)+
+    xlab(expression(CO[2~"("*aq*")"]*" (μmol/L)"))+
+    ylab(expression(epsilon[p]~"(‰)"))+
+    
+    geom_text(aes(x=70,y=23),label=expression("}"),size=18)+
+    geom_text(aes(x=78,y=23),label=expression("24 h"),size=7)+
+    geom_text(aes(x=58,y=14),label=expression("}"),size=22)+
+    geom_text(aes(x=66,y=14),label=expression("16 h"),size=7)+
+    
+    
+    geom_point(data=culture.data,aes(x=(co2*1.025),y=eps,color=(species),shape='Culture'),size=4)+
+    scale_shape_manual(name="Data from:",values = c("Model" = 18, "Culture" = 1))+
+    scale_color_manual(name="Species",values = c("red","blue","purple","orange"),labels=c(expression(italic("A. tamarense")),expression(italic("G. spinifera")),expression(italic("P. reticulatum")),expression(italic("S. trochoidea"))))+
+    ylim(0,26.7)+
+    xlim(0,100)+
+    theme(
+      panel.grid = element_blank(),
+      text = element_text(size = 15),
+      legend.text = element_text(size = 10),
+      legend.title = element_text(size = 12),
+      legend.position = c(0.89, 0.37), 
+      legend.background = element_rect(fill = alpha("white", 0.7), colour = NA)
+    )
 }
 
 ######################################
@@ -189,20 +189,20 @@ ggplot()+
 ######################################
 if(unique(culture.data$species=="E. huxleyi")){
   
-ggplot()+
-  geom_point(data=df_model,aes(x=pCO2,y=Uptake,color="Model"),size=5,shape=15,show.legend = F)+
-  theme_bw()+
-  geom_point(data=fluxdata,aes(x=co2,y=Uptake,color="Culture"),size=5,shape=15,show.legend = F)+
-  geom_errorbar(data=fluxdata,aes(x=co2,y=Uptake,ymin=Uptake-Uptakesd,ymax=Uptake+Uptakesd),show.legend = F)+
-  xlab(expression(italic(p)*CO[2]~"(µatm)"))+
-  ylab(expression("HCO"[3]^"-"~"/total DIC uptake"))+
-  scale_shape_discrete(name="Daylength (h)")+
-  scale_color_viridis_d(name="Data from:")+
-  ylim(c(0,1))+
-  theme(text=element_text(size=20),
-        panel.grid = element_blank(),
-        legend.text = element_text(size=15),legend.title = element_text(size=15))
-
+  ggplot()+
+    geom_point(data=df_model,aes(x=pCO2,y=Uptake,color="Model"),size=5,shape=15,show.legend = F)+
+    theme_bw()+
+    geom_point(data=fluxdata,aes(x=co2,y=Uptake,color="Culture"),size=5,shape=15,show.legend = F)+
+    geom_errorbar(data=fluxdata,aes(x=co2,y=Uptake,ymin=Uptake-Uptakesd,ymax=Uptake+Uptakesd),show.legend = F)+
+    xlab(expression(italic(p)*CO[2]~"(µatm)"))+
+    ylab(expression("HCO"[3]^"-"~"/total DIC uptake"))+
+    scale_shape_discrete(name="Daylength (h)")+
+    scale_color_viridis_d(name="Data from:")+
+    ylim(c(0,1))+
+    theme(text=element_text(size=20),
+          panel.grid = element_blank(),
+          legend.text = element_text(size=15),legend.title = element_text(size=15))
+  
 }else{
   ggplot()+
     geom_point(data=df_model[df_model$PFD>55&df_model$daylight==16,],aes(x=Ce*1e9,y=Uptake,shape=species,color="Model"),size=4,show.legend = F)+
@@ -224,19 +224,19 @@ ggplot()+
 ######################################
 if(unique(culture.data$species=="E. huxleyi")){
   
-ggplot()+
-  geom_point(data=df_model,aes(x=pCO2,y=Leakage,color="Model"),size=4,shape=15)+
-  geom_point(data=fluxdata,aes(x=co2,y=leakage,color="Culture"),size=4,shape=15)+
-  theme_bw()+
-  xlab(expression(italic(p)*CO[2]~(mu*atm)))+
-  ylab(expression("Leakage"))+
-  scale_color_viridis_d(name="")+
-  ylim(c(0,1))+
-  scale_shape_discrete(name="Daylength (h)")+
-  theme(text=element_text(size=20),
-        panel.grid = element_blank(),
-        legend.position = c(0.8,0.8),
-        legend.text = element_text(size=15),legend.title = element_text(size=15))
+  ggplot()+
+    geom_point(data=df_model,aes(x=pCO2,y=Leakage,color="Model"),size=4,shape=15)+
+    geom_point(data=fluxdata,aes(x=co2,y=leakage,color="Culture"),size=4,shape=15)+
+    theme_bw()+
+    xlab(expression(italic(p)*CO[2]~(mu*atm)))+
+    ylab(expression("Leakage"))+
+    scale_color_viridis_d(name="")+
+    ylim(c(0,1))+
+    scale_shape_discrete(name="Daylength (h)")+
+    theme(text=element_text(size=20),
+          panel.grid = element_blank(),
+          legend.position = c(0.8,0.8),
+          legend.text = element_text(size=15),legend.title = element_text(size=15))
 }else{
   ggplot()+
     geom_point(data=df_model[df_model$PFD>55&df_model$daylight==16,],aes(x=Ce*1e9,y=Leakage,shape=species,color="Model"),size=5)+
@@ -259,15 +259,21 @@ ggplot()+
 ##Plot Epsilon_PIC
 ######################################
 if(unique(culture.data$species=="E. huxleyi")){
-  
-ggplot(data=df_model[df_model$ref=="Rost et al. 2002",],aes(x=PFD,y=EpcalcCO2,color=(Ce*1e9),shape="Model"))+
-  geom_point(data=culture.data[culture.data$ref=="Rost et al. 2002",],aes(x=PFD,y=EpcalcCO2,shape="Culture",color=co2*1.025),size=6)+
-  geom_point(size=4)+
+
+ggplot(df_model[df_model$ref=="Rost et al. 2002",],aes(x=Ce*1e9/1.025,y=EpcalcCO2,col=as.factor(PFD),lty=as.factor(daylight)))+
+  geom_point()+
+  geom_smooth(span=2,lwd=1,se=F)+
+  geom_point(data=culture.data[culture.data$ref=="Rost et al. 2002",],aes(x=co2,y=-EpcalcCO2,shape=as.factor(daylight)),size=4)+
+  scale_shape_manual(name="Photoperiod (h)",values = c("16" = 23, "24" = 22))+
+  labs(
+    x=expression(CO[2~(aq)]~(mu*M)),
+    lty="Photoperiod (h)",
+    color="PFD",
+    y=expression(epsilon[PIC]~"(‰)")
+  )+
+  scale_color_viridis_d(end=0.9)+
   theme_bw()+
-  scale_shape_manual(name="Data from:",values = c("Model" = 18, "Culture" = 1))+
-  xlab(expression(PFD~(μE~m^{-2}~s^{-1})))+
-  ylab(expression(epsilon[PIC]~"(‰)"))+
-  scale_color_viridis_c(name=expression(CO[2]~(mu*mol~L^{-1})))+
   theme(text=element_text(size=15),panel.grid = element_blank(),
-        legend.position = c(0.7,0.6),legend.background = element_blank())
+        legend.background = element_blank())
+
 }
