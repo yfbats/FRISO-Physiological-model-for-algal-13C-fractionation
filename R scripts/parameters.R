@@ -92,13 +92,13 @@ pHt=6
 pHp=8
 
 kf1=10^(-pHcyt)/Ka*1e6
-kr1=Ka/(10^(-pHcyt))*1e6
+kr1=1*1e6
 kf2=10^(-pHch)/Ka*1e6
-kr2=Ka/10^(-pHch)*1e6
+kr2=1*1e6
 kf3=10^(-pHt)/Ka*1e6
-kr3=Ka/10^(-pHt)*1e6
+kr3=1*1e6
 kf4=10^(-pHp)/Ka*1e6
-kr4=Ka/10^(-pHp)*1e6
+kr4=1*1e6
 
 #######################
 ##Carbonate chemistry
@@ -123,8 +123,8 @@ dCe=dHe-eq.frac
 if(yourdata$species[i]=="E. huxleyi"){
   if(daylight==24){pPfactor=40}
   else{pPfactor=1}
-  calc=0.01*PFD
-  uptake.rate=2.0e-11
+  calc=0.17*PFD
+  uptake.rate=5.0e-11
   Kn=5e-7
 
 }else{
