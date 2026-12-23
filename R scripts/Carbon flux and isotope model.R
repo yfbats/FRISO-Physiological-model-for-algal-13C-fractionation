@@ -34,9 +34,9 @@ for(i in c(1:nrow(yourdata))){
     with(as.list(c(state,parms)), { 
   
       
-      dCc <- kf1 * Hc - kr1 * Cc + SAcyt/Vcyt*aE*(Ce)-SAcyt/Vcyt*aE*(Cc) - SAch/Vcyt*aC*(Cc)+SAch/Vcyt*aC*(Cch) + 0.5*0.7*calc*Hc
+      dCc <- kf1 * Hc - kr1 * Cc + SAcyt/Vcyt*aE*(Ce)-SAcyt/Vcyt*aE*(Cc) - SAch/Vcyt*aC*(Cc)+SAch/Vcyt*aC*(Cch) + 0.5*calc*Hc
       dCch <-kf2 * Hch - kr2 * Cch + SAch/Vch*aC * (Cc)-SAch/Vch*aC * (Cch) - SAp/Vch*pP*(Cch)+SAp/Vch*pP*(Cp)
-      dHc <- kr1*Cc - kf1*Hc - uC1*(Hc)/(Kn+(Hc))*SAch/Vcyt + uE*He/(Kn+He)*SAcyt/Vcyt - 0.85*calc*Hc
+      dHc <- kr1*Cc - kf1*Hc - uC1*(Hc)/(Kn+(Hc))*SAch/Vcyt + uE*He/(Kn+He)*SAcyt/Vcyt - calc*Hc
       dHch <- kr2*Cch - kf2*Hch + uC1*(Hc)/(Kn+(Hc))*SAch/Vch - uC2*(Hch)/(Kn+(Hch))*SAt/Vch
       
       dCt<-kf3*Ht-kr3*Ct - SAp/Vt*pT*(Ct)+SAp/Vt*pT*(Cp)
@@ -44,7 +44,7 @@ for(i in c(1:nrow(yourdata))){
       dCp<-SAp/Vp*pP*(Cch)-SAp/Vp*pP*(Cp) + SAp/Vp*pT*(Ct)-SAp/Vp*pT*(Cp) - r1 + kf4*Hp-kr4*Cp
       dHp<-kr4*Cp-kf4*Hp
       
-      dCaCO3<-0.85*calc*Hc
+      dCaCO3<-0.5*calc*Hc
       dPOC<-r1
       
       return(list(c(dCc,dCch,dHc,dHch,dCt,dHt,dCp,dHp,dCaCO3,dPOC)))
@@ -89,9 +89,9 @@ for(i in c(1:nrow(yourdata))){
   isotope_model <- function(t, state, parms) {
     with(as.list(c(state,parms)), {
       
-      ddCc <- kf1 * Hc * (dHc -fracHC) - kr1 * Cc * (dCc - fracCH) + SAcyt/Vcyt*aE*(Ce)*dCe-SAcyt/Vcyt*aE*(Cc)*dCc - SAch/Vcyt*aC*(Cc)*dCc+SAch/Vcyt*aC*(Cch)*dCch + 0.5*0.7*calc*Hc*(dHc-1)
+      ddCc <- kf1 * Hc * (dHc -fracHC) - kr1 * Cc * (dCc - fracCH) + SAcyt/Vcyt*aE*(Ce)*dCe-SAcyt/Vcyt*aE*(Cc)*dCc - SAch/Vcyt*aC*(Cc)*dCc+SAch/Vcyt*aC*(Cch)*dCch + 0.5*calc*Hc*(dHc-1)
       ddCch <-kf2 * Hch*(dHch-fracHC) - kr2 * Cch*(dCch-fracCH) + SAch/Vch*aC * (Cc)*dCc-SAch/Vch*aC * (Cch)*dCch - SAp/Vch*pP*(Cch)*dCch+SAp/Vch*pP*(Cp)*dCp 
-      ddHc <- kr1*Cc*(dCc - fracCH) - kf1*Hc*(dHc -fracHC) - uC1*dHc*Hc/(Kn+Hc)*SAch/Vcyt + uE*dHe*He/(Kn+He)*SAcyt/Vcyt - 0.85*calc*Hc*(dHc+1)
+      ddHc <- kr1*Cc*(dCc - fracCH) - kf1*Hc*(dHc -fracHC) - uC1*dHc*Hc/(Kn+Hc)*SAch/Vcyt + uE*dHe*He/(Kn+He)*SAcyt/Vcyt - calc*Hc*(dHc+1)
       ddHch <- kr2*Cch*(dCch-fracCH) - kf2*Hch*(dHch-fracHC) + uC1*dHc*Hc/(Kn+Hc)*SAch/Vch - uC2*Hch/(Kn+Hch)*SAt/Vch*dHch
       
       ddCt<-kf3*Ht*(dHt-fracHC)-kr3*Ct*(dCt-fracCH) - SAp/Vt*pT*(Ct)*dCt+SAp/Vt*pT*(Cp)*dCp 
@@ -99,7 +99,7 @@ for(i in c(1:nrow(yourdata))){
       ddCp<-SAp/Vp*pP*(Cch)*dCch-SAp/Vp*pP*(Cp)*dCp + SAp/Vp*pT*(Ct)*dCt-SAp/Vp*pT*(Cp)*dCp- r1*(dCp-rubp.frac)+kf4*Hp*(dHp-fracHC)-kr4*Cp*(dCp-fracCH)
       ddHp<-kr4*Cp*(dCp-fracCH) - kf4*Hp*(dHp-fracHC)
       
-      ddCaCO3<-0.85*calc*Hc*(dHc-dCaCO3+1)
+      ddCaCO3<-0.5*calc*Hc*(dHc-dCaCO3+1)
       
       return(list(c(ddCc,ddCch,ddHc,ddHch,ddCt,ddHt,ddCp,ddHp,ddCaCO3)))
     })
